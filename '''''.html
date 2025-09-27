@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SECURITY ALERT</title>
+  <style>
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#050507;color:#e8eef3}
+    .center{display:flex;align-items:center;justify-content:center;height:100%}
+    .card{width:94%;max-width:1024px;background:linear-gradient(180deg,#070708,#0b0b0c);padding:28px;border-radius:12px;box-shadow:0 18px 70px rgba(0,0,0,.75);border:1px solid rgba(255,0,0,.06)}
+    .big{font-size:64px;line-height:1;letter-spacing:2px;color:#ff2b2b;font-weight:900;text-shadow:0 18px 60px rgba(255,43,43,.06)}
+    .meta{margin-top:8px;color:#bfc7cc}
+    .ip-box{margin-top:22px;background:#070708;border-radius:10px;padding:18px;border:1px solid rgba(255,255,255,.02);display:flex;align-items:center;justify-content:space-between}
+    .ip{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;font-size:30px;color:#ffdcdc}
+    .meta-small{font-size:13px;color:#9aa1a6}
+    .btn{padding:10px 14px;border-radius:8px;background:#0e0e10;border:1px solid rgba(255,255,255,.04);cursor:default;color:#fff;opacity:.95}
+    .danger{background:#2a0000;color:#fff;border:1px solid rgba(255,43,43,.18)}
+    .controls{display:flex;gap:10px;align-items:center}
+    .footer{margin-top:14px;color:#9aa1a6;font-size:13px}
+    .sim-note{font-size:12px;color:#ffdede;background:rgba(255,255,255,.02);padding:6px 8px;border-radius:6px;display:inline-block;margin-top:10px}
+    .tiny{font-size:12px;color:#f7dcdc;opacity:.95}
+    .scan{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(transparent, rgba(255,255,255,.01) 1px);opacity:.03}
+    @media (max-width:640px){.big{font-size:36px}.ip{font-size:20px}}
+  </style>
+</head>
+<body>
+  <div class="scan"></div>
+  <div class="center">
+    <div class="card" role="main" aria-live="polite">
+      <div class="big" aria-hidden="false">INTRUSION DETECTED</div>
+      <div class="meta">Событие: несанкционированное подключение. Проверьте журналы и права доступа на сервере.</div>
+
+      <div class="ip-box" aria-hidden="false">
+        <div>
+          <div class="ip" id="ipAddr">0.0.0.0</div>
+          <div class="meta-small">Порт: <span id="port">—</span> · Протокол: <span id="proto">TCP</span></div>
+        </div>
+        <div style="text-align:right">
+          <div class="meta-small">Уровень риска: CRITICAL</div>
+          <div style="height:8px"></div>
+          <!-- Кнопки отображают состояние, но не выполняют действий -->
+          <div class="controls">
+            <button class="btn danger" disabled title="This is a demo — no network action">БЛОКИРОВАТЬ</button>
+            <button class="btn" disabled title="Копирование недоступно в демо">КОНСОЛЬ</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;margin-top:14px">
+        <div class="tiny">Источник: неизвестен</div>
+        <div style="flex:1"></div>
+        <div class="sim-note" role="note">DATA 00709</div>
+      </div>
+
+      <div class="footer">10 MINUTES.</div>
+    </div>
+  </div>
+
+  <script>
+    // --- Безопасный локальный симулятор ---
+    // !!!
+
+    function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+    function randIP(){return rand(1,223)+'.'+rand(0,255)+'.'+rand(0,255)+'.'+rand(1,254)}
+    function randPort(){return rand(1024,65535)}
+
+    const ipEl = document.getElementById('ipAddr');
+    const portEl = document.getElementById('port');
+    const protoEl = document.getElementById('proto');
+
+    // Задаём зафиксированный IP для демонстрации
+    (function setInitial(){
+      const ip = randIP();
+      ipEl.textContent = ip;
+      portEl.textContent = randPort();
+      protoEl.textContent = Math.random()>.5? 'TCP' : 'UDP';
+    })();
+
+    // Блокируем любые попытки изменения через URL-параметры
+    // (скрипт игнорирует ?ip=... и т.п.)
+
+    // Для безопасности — запрещаем взаимодействия: кнопки disabled, нет доступа к clipboard
+    // Никаких fetch/ajax или WebSocket вызовов.
+
+  </script>
+</body>
+</html>
